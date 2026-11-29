@@ -29,6 +29,10 @@ export const TEXT = {
       back: '← 포트폴리오로 돌아가기',
       period: '작업 기간',
       purpose: '목적',
+      downloads: '다운로드',
+      rating: '평점',
+      reviewCount: (n: number) => `리뷰 ${n}개`,
+      reviews: '이용자 리뷰',
     },
     faq: { title: '자주 묻는 질문' },
     blog: {
@@ -89,6 +93,10 @@ export const TEXT = {
       back: '← Back to portfolio',
       period: 'Work period',
       purpose: 'Purpose',
+      downloads: 'Downloads',
+      rating: 'Rating',
+      reviewCount: (n: number) => `${n} reviews`,
+      reviews: 'User reviews',
     },
     faq: { title: 'Frequently asked questions' },
     blog: {
@@ -149,6 +157,10 @@ export const TEXT = {
       back: '← ポートフォリオに戻る',
       period: '制作期間',
       purpose: '用途',
+      downloads: 'ダウンロード',
+      rating: '評価',
+      reviewCount: (n: number) => `レビュー${n}件`,
+      reviews: 'ユーザーレビュー',
     },
     faq: { title: 'よくある質問' },
     blog: {
@@ -238,6 +250,7 @@ const LINK_LABELS: Record<string, Record<Exclude<Lang, 'ko'>, string>> = {
   '라인 스티커 구매하기': { en: 'Buy LINE stickers', ja: 'LINEスタンプを購入' },
   '댓글 전부 그렸습니다...': { en: 'I drew every comment...', ja: 'コメント全部描きました…' },
   '개인전 보러가기': { en: 'Visit the exhibition', ja: '個展を見る' },
+  '구글 플레이에서 보기': { en: 'View on Google Play', ja: 'Google Playで見る' },
 };
 
 export const linkLabel = (label: string, lang: Lang) =>
@@ -268,4 +281,12 @@ export const projectPurpose = (
   if (translated) return translated;
   const known = PURPOSE_LABELS[lang][project.purpose as PurposeOption];
   return known ?? project.purpose;
+};
+
+// 다운로드 수 표기: 10000 -> 1만+ / 10K+ / 1万+
+export const formatDownloads = (n: number, lang: Lang) => {
+  if (lang === 'en') return n >= 1000 ? `${n / 1000}K+` : `${n}+`;
+  if (n >= 10000) return `${n / 10000}${lang === 'ja' ? '万' : '만'}+`;
+  if (n >= 1000) return `${n / 1000}${lang === 'ja' ? '千' : '천'}+`;
+  return `${n}+`;
 };

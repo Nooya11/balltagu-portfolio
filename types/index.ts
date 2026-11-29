@@ -22,6 +22,8 @@ export interface Project {
   purpose?: string; // 목적 (예: 치지직 방송용)
   purposeEn?: string;
   purposeJa?: string;
+  store?: { downloads?: number; rating?: number; reviewCount?: number }; // 스토어 다운로드 수·평점
+  reviews?: { text: string; date: string }[]; // 이용자 리뷰 (원문 그대로)
 }
 
 export interface ProjectLink {

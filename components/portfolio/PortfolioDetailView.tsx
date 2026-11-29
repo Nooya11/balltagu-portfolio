@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Project } from '@/types';
-import { Lang, TEXT, filterLabel, formatPeriod, projectPurpose, projectTitle } from '@/lib/i18n';
+import { Lang, TEXT, filterLabel, formatDownloads, formatPeriod, projectPurpose, projectTitle } from '@/lib/i18n';
 import ProjectLinks from '@/components/portfolio/ProjectLinks';
 import { isVideo } from '@/lib/media';
 
@@ -27,7 +27,7 @@ export default function PortfolioDetailView({ project, lang }: { project: Projec
 
           <h1 className="text-3xl md:text-4xl mt-6 mb-4 break-keep">{title}</h1>
 
-          {(period || purpose) && (
+          {(period || purpose || project.store) && (
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 mb-5 text-sm">
               {period && (
                 <>
@@ -39,6 +39,21 @@ export default function PortfolioDetailView({ project, lang }: { project: Projec
                 <>
                   <dt className="text-text-muted">{t.portfolio.purpose}</dt>
                   <dd className="text-text-primary break-keep whitespace-pre-line">{purpose}</dd>
+                </>
+              )}
+              {project.store?.downloads != null && (
+                <>
+                  <dt className="text-text-muted">{t.portfolio.downloads}</dt>
+                  <dd className="text-text-primary tabular-nums">{formatDownloads(project.store.downloads, lang)}</dd>
+                </>
+              )}
+              {project.store?.rating != null && (
+                <>
+                  <dt className="text-text-muted">{t.portfolio.rating}</dt>
+                  <dd className="text-text-primary tabular-nums">
+                    <span className="text-accent-dark">★</span> {project.store.rating}
+                    {project.store.reviewCount ? ` (${t.portfolio.reviewCount(project.store.reviewCount)})` : ''}
+                  </dd>
                 </>
               )}
             </dl>
@@ -59,6 +74,20 @@ export default function PortfolioDetailView({ project, lang }: { project: Projec
             <div className="mb-10">
               <ProjectLinks links={project.links} lang={lang} />
             </div>
+          )}
+
+          {project.reviews && project.reviews.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-lg mb-3">{t.portfolio.reviews}</h2>
+              <ul className="space-y-3">
+                {project.reviews.map((review) => (
+                  <li key={review.date + review.text} className="card px-5 py-4">
+                    <p className="text-text-primary break-keep">“{review.text}”</p>
+                    <p className="mt-1 text-xs text-text-muted tabular-nums">{review.date.replace(/-/g, '.')}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
 
           <div className="space-y-6">

@@ -1,5 +1,125 @@
 [
   {
+    "id": "theme-play-balltagu",
+    "title": "볼따구 카카오톡 테마",
+    "titleEn": "Balltagu KakaoTalk theme",
+    "titleJa": "ボルタグ カカオトークテーマ",
+    "tags": [
+      "카톡테마"
+    ],
+    "images": [
+      "/portfolio/카톡테마/볼따구-카카오톡-테마/1.png",
+      "/portfolio/카톡테마/볼따구-카카오톡-테마/2.png",
+      "/portfolio/카톡테마/볼따구-카카오톡-테마/3.png",
+      "/portfolio/카톡테마/볼따구-카카오톡-테마/4.png",
+      "/portfolio/카톡테마/볼따구-카카오톡-테마/5.png"
+    ],
+    "links": [
+      {
+        "label": "구글 플레이에서 보기",
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagu"
+      }
+    ],
+    "period": {
+      "start": "2020-12-08"
+    },
+    "purpose": "구글 플레이스토어에 출시한 볼따구 카카오톡 테마입니다.",
+    "purposeEn": "A Balltagu KakaoTalk theme released on the Google Play Store.",
+    "purposeJa": "Google Playストアでリリースしたボルタグのカカオトークテーマです。",
+    "store": {
+      "downloads": 5000,
+      "rating": 4.9,
+      "reviewCount": 19
+    },
+    "reviews": [
+      {
+        "text": "이쁘구여 화면과 대칭도 잘맞고 전체적으로 보기 좋아요👍👍",
+        "date": "2021-01-12"
+      },
+      {
+        "text": "굉장히 예쁘네요 ㅎㅎ 한동안 이 테마만 쓸거 같아요^^",
+        "date": "2021-01-05"
+      },
+      {
+        "text": "너무 귀엽고 좋은것같아요!",
+        "date": "2021-01-01"
+      }
+    ]
+  },
+  {
+    "id": "theme-play-snow",
+    "title": "볼따구 카톡 테마_스노우",
+    "titleEn": "Balltagu KakaoTalk theme: Snow",
+    "titleJa": "ボルタグ カカオトークテーマ_スノー",
+    "tags": [
+      "카톡테마"
+    ],
+    "images": [
+      "/portfolio/카톡테마/볼따구-카톡테마-스노우/1.jpg",
+      "/portfolio/카톡테마/볼따구-카톡테마-스노우/2.jpg",
+      "/portfolio/카톡테마/볼따구-카톡테마-스노우/3.jpg",
+      "/portfolio/카톡테마/볼따구-카톡테마-스노우/4.jpg",
+      "/portfolio/카톡테마/볼따구-카톡테마-스노우/5.jpg"
+    ],
+    "links": [
+      {
+        "label": "구글 플레이에서 보기",
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagusnow1"
+      }
+    ],
+    "period": {
+      "start": "2023-04-05"
+    },
+    "purpose": "귀여운 볼따구와 겨울 감성을 담아 구글 플레이스토어에 출시한 카카오톡 테마입니다.",
+    "purposeEn": "A KakaoTalk theme with cute Balltagu and a wintry mood, released on the Google Play Store.",
+    "purposeJa": "かわいいボルタグと冬の雰囲気を込めて、Google Playストアでリリースしたカカオトークテーマです。",
+    "store": {
+      "downloads": 1
+    }
+  },
+  {
+    "id": "theme-play-rose",
+    "title": "로즈 쿼츠&세레니티 카카오톡 테마",
+    "titleEn": "Rose Quartz & Serenity KakaoTalk theme",
+    "titleJa": "ローズクォーツ&セレニティ カカオトークテーマ",
+    "tags": [
+      "카톡테마"
+    ],
+    "images": [
+      "/portfolio/카톡테마/로즈쿼츠-세레니티/1.jpg",
+      "/portfolio/카톡테마/로즈쿼츠-세레니티/2.jpg",
+      "/portfolio/카톡테마/로즈쿼츠-세레니티/3.png",
+      "/portfolio/카톡테마/로즈쿼츠-세레니티/4.jpg"
+    ],
+    "links": [
+      {
+        "label": "구글 플레이에서 보기",
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.rosequsrtzserenity"
+      }
+    ],
+    "period": {
+      "start": "2024-04-02"
+    },
+    "purpose": "로즈 쿼츠와 세레니티 색상을 활용해 구글 플레이스토어에 출시한 카카오톡 테마입니다.",
+    "purposeEn": "A KakaoTalk theme in Rose Quartz and Serenity colors, released on the Google Play Store.",
+    "purposeJa": "ローズクォーツとセレニティの色を使い、Google Playストアでリリースしたカカオトークテーマです。",
+    "store": {
+      "downloads": 10000,
+      "rating": 4.5,
+      "reviewCount": 13
+    },
+    "reviews": [
+      {
+        "text": "이건 진짜 캐럿들을 위한 것 캐럿으로써 만족합니다",
+        "date": "2025-04-16"
+      },
+      {
+        "text": "그냥 완전 캐럿 맞춤이잖아요!!",
+        "date": "2025-02-24"
+      }
+    ]
+  },
+  {
     "id": "expo-1",
     "title": "첫 개인전 : 나의 꿈 : Bucket list",
     "titleEn": "First solo exhibition: My Dream: Bucket list",
