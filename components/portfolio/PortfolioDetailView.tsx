@@ -38,7 +38,7 @@ export default function PortfolioDetailView({ project, lang }: { project: Projec
               {purpose && (
                 <>
                   <dt className="text-text-muted">{t.portfolio.purpose}</dt>
-                  <dd className="text-text-primary break-keep">{purpose}</dd>
+                  <dd className="text-text-primary break-keep whitespace-pre-line">{purpose}</dd>
                 </>
               )}
             </dl>

@@ -1,5 +1,41 @@
 [
   {
+    "id": "expo-1",
+    "title": "첫 개인전 : 나의 꿈 : Bucket list",
+    "titleEn": "First solo exhibition: My Dream: Bucket list",
+    "titleJa": "初個展:私の夢:Bucket list",
+    "tags": [
+      "볼따구캐릭터"
+    ],
+    "images": [
+      "/portfolio/볼따구캐릭터/첫-개인전/1.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/2.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/3.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/4.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/5.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/6.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/7.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/8.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/9.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/10.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/11.png",
+      "/portfolio/볼따구캐릭터/첫-개인전/12.png"
+    ],
+    "links": [
+      {
+        "label": "개인전 보러가기",
+        "url": "https://nooya-dream.netlify.app/"
+      }
+    ],
+    "period": {
+      "start": "2023-06-04",
+      "end": "2023-06-11"
+    },
+    "purpose": "을지로에서 진행된 첫 개인전 나의 꿈 : Bucket list\n\n아래 링크를 눌러 전시회를 구경해보세요!",
+    "purposeEn": "My first solo exhibition, My Dream: Bucket list, held in Euljiro, Seoul.\n\nTap the link below to look around the exhibition!",
+    "purposeJa": "ソウル・乙支路(ウルチロ)で開催した初個展「私の夢:Bucket list」\n\n下のリンクから展示をご覧ください!"
+  },
+  {
     "id": "emo-bluebunny-daily",
     "title": "파란토끼의 일상 이모티콘",
     "titleEn": "Blue bunny's daily life emoticons",

@@ -237,6 +237,7 @@ const LINK_LABELS: Record<string, Record<Exclude<Lang, 'ko'>, string>> = {
   구매하기: { en: 'Buy', ja: '購入する' },
   '라인 스티커 구매하기': { en: 'Buy LINE stickers', ja: 'LINEスタンプを購入' },
   '댓글 전부 그렸습니다...': { en: 'I drew every comment...', ja: 'コメント全部描きました…' },
+  '개인전 보러가기': { en: 'Visit the exhibition', ja: '個展を見る' },
 };
 
 export const linkLabel = (label: string, lang: Lang) =>
