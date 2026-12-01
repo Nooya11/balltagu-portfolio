@@ -17,7 +17,8 @@
     "links": [
       {
         "label": "구글 플레이에서 보기",
-        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagu"
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagu",
+        "price": 0
       }
     ],
     "period": {
@@ -64,7 +65,8 @@
     "links": [
       {
         "label": "구글 플레이에서 보기",
-        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagusnow1"
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.balltagusnow1",
+        "price": 0
       }
     ],
     "period": {
@@ -94,7 +96,8 @@
     "links": [
       {
         "label": "구글 플레이에서 보기",
-        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.rosequsrtzserenity"
+        "url": "https://play.google.com/store/apps/details?id=com.kakao.talk.theme.rosequsrtzserenity",
+        "price": 0
       }
     ],
     "period": {
@@ -521,7 +524,8 @@
       },
       {
         "label": "라인 스티커 구매하기",
-        "url": "https://line.me/S/shop/sticker/author/5062500"
+        "url": "https://line.me/S/shop/sticker/author/5062500",
+        "price": 1900
       }
     ],
     "period": {
@@ -640,7 +644,8 @@
     "links": [
       {
         "label": "라인 스티커 구매하기",
-        "url": "https://line.me/S/shop/sticker/author/5062500"
+        "url": "https://line.me/S/shop/sticker/author/5062500",
+        "price": 1900
       }
     ],
     "period": {
@@ -663,7 +668,8 @@
     "links": [
       {
         "label": "라인 스티커 구매하기",
-        "url": "https://line.me/S/shop/sticker/author/5062500"
+        "url": "https://line.me/S/shop/sticker/author/5062500",
+        "price": 1900
       }
     ],
     "period": {
@@ -688,7 +694,8 @@
     "links": [
       {
         "label": "라인 스티커 구매하기",
-        "url": "https://line.me/S/shop/sticker/author/5062500"
+        "url": "https://line.me/S/shop/sticker/author/5062500",
+        "price": 1900
       }
     ],
     "period": {
@@ -713,7 +720,8 @@
     "links": [
       {
         "label": "라인 스티커 구매하기",
-        "url": "https://line.me/S/shop/sticker/author/5062500"
+        "url": "https://line.me/S/shop/sticker/author/5062500",
+        "price": 1900
       }
     ],
     "period": {

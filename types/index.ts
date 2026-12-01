@@ -29,6 +29,7 @@ export interface Project {
 export interface ProjectLink {
   label: string; // 버튼 문구 (예: OGQ 마켓에서 구매하기)
   url: string;
+  price?: number; // 가격(원). 0이면 무료, 없으면 표시 안 함
 }
 
 export interface BlogPost {

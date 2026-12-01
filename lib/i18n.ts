@@ -305,3 +305,10 @@ export const formatDownloads = (n: number, lang: Lang) => {
   if (n >= 1000) return `${n / 1000}${lang === 'ja' ? '千' : '천'}+`;
   return `${n}+`;
 };
+
+// 가격 표기: 1900 -> 1,900원 / ₩1,900 / 1,900ウォン, 0 -> 무료 / Free / 無料
+export const formatPrice = (won: number, lang: Lang) => {
+  if (won === 0) return lang === 'en' ? 'Free' : lang === 'ja' ? '無料' : '무료';
+  const n = won.toLocaleString('en-US');
+  return lang === 'en' ? `₩${n}` : lang === 'ja' ? `${n}ウォン` : `${n}원`;
+};

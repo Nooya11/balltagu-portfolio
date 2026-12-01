@@ -2,7 +2,7 @@
 
 import { ExternalLink } from 'lucide-react';
 import { ProjectLink } from '@/types';
-import { Lang, linkLabel } from '@/lib/i18n';
+import { Lang, formatPrice, linkLabel } from '@/lib/i18n';
 
 // 구매처 등 바로가기 버튼 (새 탭으로 열린다)
 export default function ProjectLinks({
@@ -30,6 +30,9 @@ export default function ProjectLinks({
           }`}
         >
           {linkLabel(link.label, lang)}
+          {link.price != null && (
+            <span className="font-normal opacity-90 tabular-nums">· {formatPrice(link.price, lang)}</span>
+          )}
           <ExternalLink size={size === 'sm' ? 14 : 16} aria-hidden="true" />
         </a>
       ))}
