@@ -7,7 +7,7 @@ export type Lang = 'ko' | 'en' | 'ja';
 export const TEXT = {
   ko: {
     home: '/',
-    nav: { home: 'Home', portfolio: 'Portfolio', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡말랑포근♡',
       tagline: '볼수록 귀여운 캐릭터를 그립니다.',
@@ -35,6 +35,11 @@ export const TEXT = {
       reviews: '이용자 리뷰',
     },
     faq: { title: '자주 묻는 질문' },
+    store: {
+      lead: '바로 구매할 수 있는 이모티콘과 테마를 모았어요',
+      seeAll: '작가 페이지에서 전체 보기',
+      count: (n: number) => `${n}개`,
+    },
     blog: {
       lead: '작업 이야기와 소식',
       empty: '아직 작성된 글이 없습니다.',
@@ -71,7 +76,7 @@ export const TEXT = {
   },
   en: {
     home: '/en',
-    nav: { home: 'Home', portfolio: 'Portfolio', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡Soft & Cozy♡',
       tagline: 'Characters that get cuter the longer you look.',
@@ -99,6 +104,11 @@ export const TEXT = {
       reviews: 'User reviews',
     },
     faq: { title: 'Frequently asked questions' },
+    store: {
+      lead: 'Emoticons and themes you can buy right now',
+      seeAll: 'See everything on the artist page',
+      count: (n: number) => `${n} items`,
+    },
     blog: {
       lead: 'Work notes and news',
       empty: 'No posts yet.',
@@ -135,7 +145,7 @@ export const TEXT = {
   },
   ja: {
     home: '/ja',
-    nav: { home: 'Home', portfolio: 'Portfolio', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡ふわもち♡',
       tagline: '見るほどかわいいキャラクターを描きます。',
@@ -163,6 +173,11 @@ export const TEXT = {
       reviews: 'ユーザーレビュー',
     },
     faq: { title: 'よくある質問' },
+    store: {
+      lead: 'すぐに購入できるスタンプとテーマをまとめました',
+      seeAll: '作家ページですべて見る',
+      count: (n: number) => `${n}件`,
+    },
     blog: {
       lead: '制作の話とお知らせ',
       empty: 'まだ記事がありません。',
