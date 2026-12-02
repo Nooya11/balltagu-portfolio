@@ -3,7 +3,7 @@ import ActivityItem from '@/components/about/ActivityItem';
 import { ACTIVITIES } from '@/lib/constants';
 import { Lang, TEXT, langPrefix } from '@/lib/i18n';
 
-// 홈 화면의 주요 활동 (최근 4개)
+// 홈 화면의 주요 활동 (About 페이지와 같은 순서로 앞의 4개)
 export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
   if (ACTIVITIES.length === 0) return null;
   const t = TEXT[lang].about;

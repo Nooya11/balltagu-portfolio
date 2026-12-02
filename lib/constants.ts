@@ -60,7 +60,7 @@ export const BLOG_POSTS = (blogData as BlogPost[])
 // 네컷만화 작업물 카드에서 연결되는 신청 안내 글
 export const COMIC_GUIDE_SLUG = 'four-panel-comic-guide';
 
-// 활동 기록: 시작한 날짜가 최근인 것부터
+// 활동 기록: 시작한 날짜가 오래된 것부터 (타임라인처럼 위에서 아래로)
 export const ACTIVITIES = (activityData as Activity[])
   .slice()
-  .sort((a, b) => b.period.start.localeCompare(a.period.start));
+  .sort((a, b) => a.period.start.localeCompare(b.period.start));

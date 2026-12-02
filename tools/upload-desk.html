@@ -1051,7 +1051,7 @@ textarea.purpose-input { min-height: 64px; }
     db.collection('activities').onSnapshot(function (snap) {
       loaded(snap);
       activities = snap.docs.map(function (d) { var v = d.data() || {}; return Object.assign({ id: d.id, period: {} }, v); })
-        .sort(function (a, b) { return String(b.period.start || '').localeCompare(String(a.period.start || '')); });
+        .sort(function (a, b) { return String(a.period.start || '').localeCompare(String(b.period.start || '')); });
       // 사이트에 반영되어 바뀐 활동은 고치던 내용을 새로 맞춘다
       activities.forEach(function (a) {
         var key = JSON.stringify(a);
