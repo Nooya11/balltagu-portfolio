@@ -1,0 +1,159 @@
+[
+  {
+    "id": "lgu-boosters",
+    "name": "LG U+ 부스터스",
+    "nameEn": "LG U+ Boosters",
+    "nameJa": "LG U+ ブースターズ",
+    "period": {
+      "start": "2023-10"
+    },
+    "ongoing": true,
+    "description": "LG U+ 서포터즈로 실생활 혜택 정보를 크리에이터 시각으로 재구성한 영상 콘텐츠 제작 및 채널 게재",
+    "descriptionEn": "As an LG U+ supporter, I turn everyday benefit information into videos from a creator’s point of view and post them on my channel.",
+    "descriptionJa": "LG U+のサポーターとして、生活に役立つ特典情報をクリエイターの視点で再構成した動画を制作し、チャンネルに掲載しています。",
+    "badges": [
+      "미션 우수자 선정 다수"
+    ],
+    "badgesEn": [
+      "Selected as a top mission performer many times"
+    ],
+    "badgesJa": [
+      "ミッション優秀者に多数選出"
+    ],
+    "certificates": []
+  },
+  {
+    "id": "pollup-1",
+    "name": "폴럽 숏폼 크리에이터",
+    "nameEn": "Pollup Short-form Creator",
+    "nameJa": "Pollup ショート動画クリエイター",
+    "period": {
+      "start": "2024-12-20",
+      "end": "2025-01-31"
+    },
+    "description": "다이소 폴럽 서포터즈로 제품 활용 및 DIY 영상 제작 및 채널 게재",
+    "descriptionEn": "As a Daiso Pollup supporter, I made product how-to and DIY videos and posted them on my channel.",
+    "descriptionJa": "ダイソーPollupのサポーターとして、製品の活用法やDIY動画を制作し、チャンネルに掲載しました。",
+    "badges": [
+      "우수 크리에이터 선정",
+      "활동 영상 160만 뷰 달성"
+    ],
+    "badgesEn": [
+      "Selected as an outstanding creator",
+      "Video reached 1.6M views"
+    ],
+    "badgesJa": [
+      "優秀クリエイターに選出",
+      "活動動画が160万回再生を達成"
+    ],
+    "certificates": [],
+    "links": [
+      {
+        "label": "160만 뷰 영상 보기",
+        "url": "https://www.instagram.com/reel/DFW4nMpvMda/"
+      }
+    ]
+  },
+  {
+    "id": "gyeonggi-reporters",
+    "name": "경기 기회 기자단",
+    "nameEn": "Gyeonggi Opportunity Reporters",
+    "nameJa": "京畿キフェ記者団",
+    "period": {
+      "start": "2025-02",
+      "end": "2025-12"
+    },
+    "description": "경기도 공식 기자단으로 지역 정보, 정책 영상 제작 및 채널 게재",
+    "descriptionEn": "As an official Gyeonggi Province reporter, I made videos on local news and policies and posted them on my channel.",
+    "descriptionJa": "京畿道の公式記者団として、地域情報や政策の動画を制作し、チャンネルに掲載しました。",
+    "badges": [],
+    "certificates": []
+  },
+  {
+    "id": "pollup-3",
+    "name": "폴럽 숏폼 크리에이터 3기",
+    "nameEn": "Pollup Short-form Creator, 3rd cohort",
+    "nameJa": "Pollup ショート動画クリエイター 3期",
+    "period": {
+      "start": "2025-06"
+    },
+    "description": "다이소 폴럽 제품 활용 및 DIY 숏폼 영상 제작 및 채널 게재",
+    "descriptionEn": "Made short-form videos on using Daiso Pollup products and DIY, and posted them on my channel.",
+    "descriptionJa": "ダイソーPollup製品の活用やDIYのショート動画を制作し、チャンネルに掲載しました。",
+    "badges": [
+      "우수작 선정"
+    ],
+    "badgesEn": [
+      "Work selected as outstanding"
+    ],
+    "badgesJa": [
+      "優秀作に選出"
+    ],
+    "certificates": []
+  },
+  {
+    "id": "pollup-5",
+    "name": "폴럽 숏폼 크리에이터 5기",
+    "nameEn": "Pollup Short-form Creator, 5th cohort",
+    "nameJa": "Pollup ショート動画クリエイター 5期",
+    "period": {
+      "start": "2025-12"
+    },
+    "description": "다이소 폴럽 제품 활용 및 DIY 숏폼 영상 제작 및 채널 게재",
+    "descriptionEn": "Made short-form videos on using Daiso Pollup products and DIY, and posted them on my channel.",
+    "descriptionJa": "ダイソーPollup製品の活用やDIYのショート動画を制作し、チャンネルに掲載しました。",
+    "badges": [
+      "우수작 선정"
+    ],
+    "badgesEn": [
+      "Work selected as outstanding"
+    ],
+    "badgesJa": [
+      "優秀作に選出"
+    ],
+    "certificates": []
+  },
+  {
+    "id": "kdca-10",
+    "name": "질병관리청 국민소통단 10기",
+    "nameEn": "KDCA Public Communication Team, 10th cohort",
+    "nameJa": "韓国疾病管理庁 国民コミュニケーション団 10期",
+    "period": {
+      "start": "2026-03"
+    },
+    "description": "질병 예방 및 관리 정보 숏츠 영상 제작 및 채널 게재",
+    "descriptionEn": "Made Shorts on disease prevention and health management and posted them on my channel.",
+    "descriptionJa": "病気の予防・管理に関するショート動画を制作し、チャンネルに掲載しました。",
+    "badges": [],
+    "certificates": []
+  },
+  {
+    "id": "keis-sns",
+    "name": "한국고용정보원 SNS 서포터즈",
+    "nameEn": "Korea Employment Information Service SNS Supporters",
+    "nameJa": "韓国雇用情報院 SNSサポーターズ",
+    "period": {
+      "start": "2026-06",
+      "end": "2026-11"
+    },
+    "description": "고용 정보 관련 숏츠 영상 콘텐츠 제작 및 채널 게재",
+    "descriptionEn": "Made Shorts about employment information and posted them on my channel.",
+    "descriptionJa": "雇用情報に関するショート動画を制作し、チャンネルに掲載しました。",
+    "badges": [],
+    "certificates": []
+  },
+  {
+    "id": "digidraw-5",
+    "name": "디지드로우 크리에이터 5기",
+    "nameEn": "Digidraw Creator, 5th cohort",
+    "nameJa": "デジドロー クリエイター 5期",
+    "period": {
+      "start": "2026-09"
+    },
+    "description": "제품 수령 후 직접 사용 후기 영상 제작 및 채널 게재",
+    "descriptionEn": "Received products, made hands-on review videos, and posted them on my channel.",
+    "descriptionJa": "製品を受け取り、実際に使ったレビュー動画を制作し、チャンネルに掲載しました。",
+    "badges": [],
+    "certificates": []
+  }
+]

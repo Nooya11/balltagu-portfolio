@@ -148,6 +148,7 @@ textarea.purpose-input { min-height: 64px; }
     <button class="tab" role="tab" id="tab-add" data-tab="add" aria-selected="true">포폴 추가</button>
     <button class="tab" role="tab" id="tab-edit" data-tab="edit" aria-selected="false">포폴 수정</button>
     <button class="tab" role="tab" id="tab-blog" data-tab="blog" aria-selected="false">블로그 글쓰기</button>
+    <button class="tab" role="tab" id="tab-activities" data-tab="activities" aria-selected="false">활동 기록</button>
     <button class="tab" role="tab" id="tab-presets" data-tab="presets" aria-selected="false">자주 쓰는 내용</button>
   </div>
 
@@ -210,6 +211,15 @@ textarea.purpose-input { min-height: 64px; }
     </div>
   </section>
 
+  <section class="panel" id="panel-activities" hidden>
+    <p class="hint">사이트 About 페이지의 활동 기록이에요. 새 활동을 추가하거나, 아래 목록에서 활동을 고쳐 수료증 이미지를 붙일 수 있어요.</p>
+    <h2>새 활동 추가</h2>
+    <div id="act-new"></div>
+    <h2>지금 있는 활동</h2>
+    <ul class="list" id="act-list"></ul>
+    <p class="empty" id="act-empty">활동 목록을 불러오는 중입니다.</p>
+  </section>
+
   <section class="panel" id="panel-presets" hidden>
     <p class="hint">포폴을 쓸 때 자주 넣는 제목, 해시태그, 링크를 저장해 두면 "포폴 추가"와 "포폴 수정"에서 한 번에 불러올 수 있어요. 제목은 비어 있을 때만 채워집니다.</p>
     <ul class="list" id="preset-list"></ul>
@@ -245,11 +255,12 @@ textarea.purpose-input { min-height: 64px; }
 (function () {
   // 해시태그 목록은 db의 tags 컬렉션에서 받는다 (받기 전에는 이 기본 목록)
   var TAGS = ['네컷만화', '버추얼', '스티커출력물', '볼따구캐릭터', '이모티콘', '게임', '카톡테마'];
-  var KIND = { portfolio_add: '포폴 추가', portfolio_edit: '포폴 수정', blog: '블로그 글', tag_add: '해시태그 추가' };
+  var KIND = { portfolio_add: '포폴 추가', portfolio_edit: '포폴 수정', blog: '블로그 글', tag_add: '해시태그 추가', activity_add: '활동 추가', activity_edit: '활동 수정' };
   var $ = function (id) { return document.getElementById(id); };
   var db = null, assets = null;
   var state = { add: { tags: [], images: [], links: [], meta: { start: '', end: '', purpose: '' }, busy: 0 }, blog: { images: [], busy: 0 } };
-  var projects = [], requests = [], presets = [];
+  var projects = [], requests = [], presets = [], activities = [];
+  var actDrafts = {};
   var presetDraft = { tags: [], links: [] };
   var editDrafts = {}; // projectId -> {title, tags, images, links, meta} while the person is editing
 
@@ -771,6 +782,174 @@ textarea.purpose-input { min-height: 64px; }
     });
   }
 
+  /* ---- 활동 기록 ---- */
+  // 날짜 칸: 2026.09 / 2026-09 / 2026.09.15 를 YYYY-MM(-DD)로 맞춘다. 비우면 '', 형식이 틀리면 null
+  function cleanMonth(v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    var m = v.match(/^(\d{4})[.\-/ ]*(\d{1,2})(?:[.\-/ ]*(\d{1,2}))?\.?$/);
+    if (!m) return null;
+    var out = m[1] + '-' + ('0' + m[2]).slice(-2);
+    return m[3] ? out + '-' + ('0' + m[3]).slice(-2) : out;
+  }
+  function actImages(a) {
+    return (a.certificates || []).map(function (c) {
+      return { path: c.path, thumb: c.thumb, url: c.thumb ? '/_blob/' + c.thumb : '', name: (c.path || '').split('/').pop() };
+    });
+  }
+  function freshAct(a) {
+    a = a || {};
+    return {
+      name: a.name || '', start: (a.period && a.period.start || '').replace(/-/g, '.'), end: (a.period && a.period.end || '').replace(/-/g, '.'),
+      ongoing: !!a.ongoing, description: a.description || '', badges: (a.badges || []).join('\n'),
+      links: (a.links || []).map(function (l) { var c = { label: l.label, url: l.url }; if (typeof l.price === 'number') c.price = l.price; return c; }),
+      certs: actImages(a)
+    };
+  }
+  // 활동 입력칸 묶음. onSend(data, msg, btn)
+  function drawActForm(box, d, sendLabel, onSend) {
+    box.textContent = '';
+    box.style.display = 'flex'; box.style.flexDirection = 'column'; box.style.gap = '12px';
+    var name = el('input', { type: 'text', maxlength: '60', placeholder: '활동 이름 (예: 디지드로우 크리에이터 5기)', 'aria-label': '활동 이름' });
+    name.value = d.name; name.addEventListener('input', function () { d.name = name.value; });
+    box.appendChild(name);
+
+    var pf = el('div', { class: 'field' });
+    pf.appendChild(el('span', { class: 'label' }, '활동 기간'));
+    var row = el('div', { class: 'period-row' });
+    var s = el('input', { type: 'text', placeholder: '시작 (예: 2026.09)', 'aria-label': '시작' });
+    var e = el('input', { type: 'text', placeholder: '끝 (예: 2026.11)', 'aria-label': '끝' });
+    s.style.width = e.style.width = '150px';
+    s.value = d.start; e.value = d.end;
+    s.addEventListener('input', function () { d.start = s.value; });
+    e.addEventListener('input', function () { d.end = e.value; });
+    var on = el('label', { class: 'hint' });
+    var cb = el('input', { type: 'checkbox' }); cb.checked = d.ongoing;
+    cb.addEventListener('change', function () { d.ongoing = cb.checked; e.disabled = cb.checked; });
+    e.disabled = d.ongoing;
+    on.appendChild(cb); on.appendChild(document.createTextNode(' 지금도 활동 중'));
+    row.appendChild(s); row.appendChild(el('span', null, '~')); row.appendChild(e); row.appendChild(on);
+    pf.appendChild(row);
+    pf.appendChild(el('p', { class: 'hint' }, '월까지만 써도 돼요. 한 달만 했으면 시작만 쓰세요.'));
+    box.appendChild(pf);
+
+    var desc = el('textarea', { rows: '2', maxlength: '300', placeholder: '한 줄 설명 (예: 제품 수령 후 직접 사용 후기 영상 제작 및 채널 게재)', 'aria-label': '설명' });
+    desc.className = 'purpose-input';
+    desc.value = d.description; desc.addEventListener('input', function () { d.description = desc.value; });
+    box.appendChild(desc);
+
+    var bf = el('div', { class: 'field' });
+    bf.appendChild(el('span', { class: 'label' }, '배지 (선택, 한 줄에 하나)'));
+    var badges = el('textarea', { rows: '2', maxlength: '200', placeholder: '예: 우수작 선정', 'aria-label': '배지' });
+    badges.className = 'purpose-input';
+    badges.value = d.badges; badges.addEventListener('input', function () { d.badges = badges.value; });
+    bf.appendChild(badges);
+    box.appendChild(bf);
+
+    var lf = el('div', { class: 'field' });
+    lf.appendChild(el('span', { class: 'label' }, '링크 (선택, 활동 영상 등)'));
+    var linkBox = el('div');
+    drawLinks(linkBox, d.links, function () {});
+    lf.appendChild(linkBox);
+    box.appendChild(lf);
+
+    var cf = el('div', { class: 'field' });
+    cf.appendChild(el('span', { class: 'label' }, '수료증·인증서 이미지 (선택)'));
+    var strip = el('div', { class: 'thumbs' });
+    var redraw = function () { drawStrip(strip, d.certs, redraw); };
+    redraw();
+    var crow = el('div', { class: 'row' });
+    var fid = 'act-file-' + Math.random().toString(36).slice(2);
+    var pick = el('label', { class: 'btn quiet small', for: fid }, '수료증 이미지 고르기');
+    var file = el('input', { type: 'file', id: fid, accept: 'image/png,image/jpeg,image/gif,image/webp', multiple: '' });
+    file.hidden = true;
+    var up = el('span', { class: 'hint' });
+    crow.appendChild(pick); crow.appendChild(file); crow.appendChild(up);
+    cf.appendChild(crow); cf.appendChild(strip);
+    box.appendChild(cf);
+
+    var srow = el('div', { class: 'row' });
+    var btn = el('button', { type: 'button', class: 'btn small' }, sendLabel);
+    var msg = el('p', { class: 'msg' }); msg.hidden = true;
+    srow.appendChild(btn); srow.appendChild(msg);
+    box.appendChild(srow);
+
+    file.addEventListener('change', function (ev) {
+      var files = Array.prototype.slice.call(ev.target.files || []);
+      ev.target.value = '';
+      if (!files.length) return;
+      if (!assets) return say(msg, '지금은 이미지를 올릴 수 없습니다.', false);
+      uploadFiles(files,
+        function (img) { d.certs.push(img); redraw(); },
+        function (text) { say(msg, text, false); },
+        function (left) { up.textContent = left ? '올리는 중… (' + left + '장 남음)' : ''; btn.disabled = left > 0; });
+    });
+
+    btn.addEventListener('click', function () {
+      if (!linkBox._takePending()) return;
+      var nm = d.name.trim();
+      if (!nm) return say(msg, '활동 이름을 써 주세요.', false);
+      var st = cleanMonth(d.start), en = d.ongoing ? '' : cleanMonth(d.end);
+      if (!st) return say(msg, '시작 날짜를 2026.09처럼 써 주세요.', false);
+      if (en === null) return say(msg, '끝 날짜를 2026.11처럼 써 주세요.', false);
+      if (en && en < st) return say(msg, '끝 날짜가 시작 날짜보다 앞이에요.', false);
+      if (!d.description.trim()) return say(msg, '한 줄 설명을 써 주세요.', false);
+      var data = {
+        title: nm, name: nm, period: en && en !== st ? { start: st, end: en } : { start: st }, ongoing: d.ongoing,
+        description: d.description.trim(),
+        badges: d.badges.split('\n').map(function (b) { return b.trim(); }).filter(Boolean),
+        links: d.links.slice(),
+        certificates: d.certs.map(function (c) { return c.path ? { path: c.path } : { id: c.id, name: c.name }; })
+      };
+      onSend(data, msg, btn);
+    });
+  }
+  async function sendRequest(data, msg, btn, after) {
+    if (!db) return say(msg, '지금은 보낼 수 없습니다.', false);
+    btn.disabled = true;
+    try {
+      data.status = 'pending'; data.createdAt = new Date().toISOString();
+      await db.collection('requests').add(data);
+      if (after) after();
+      say(msg, '보냈습니다. Claude에게 "올렸어, 반영해줘"라고 말해 주세요.', true);
+    } catch (e) { say(msg, '보내지 못했습니다. 다시 눌러 주세요.', false); }
+    btn.disabled = false;
+  }
+  var newAct = freshAct();
+  function renderNewAct() {
+    drawActForm($('act-new'), newAct, '활동 추가 보내기', function (data, msg, btn) {
+      data.type = 'activity_add';
+      sendRequest(data, msg, btn, function () { newAct = freshAct(); renderNewAct(); });
+    });
+  }
+  function renderActs() {
+    var list = $('act-list'); list.textContent = '';
+    $('act-empty').hidden = activities.length > 0;
+    activities.forEach(function (a) {
+      var d = actDrafts[a.id] || (actDrafts[a.id] = freshAct(a));
+      var li = el('li', { class: 'item' });
+      var head = el('div', { class: 'item-head' });
+      head.appendChild(el('span', { class: 'item-title' }, a.name));
+      var per = (a.period.start || '').replace(/-/g, '.') + (a.ongoing ? ' - 현재' : a.period.end ? ' - ' + a.period.end.replace(/-/g, '.') : '');
+      head.appendChild(el('span', { class: 'kind' }, per + ((a.certificates || []).length ? ' · 수료증 ' + a.certificates.length + '장' : '')));
+      var open = el('button', { type: 'button', class: 'btn quiet small' }, '고치기');
+      head.appendChild(open);
+      li.appendChild(head);
+      var body = el('div'); body.hidden = true;
+      open.addEventListener('click', function () {
+        body.hidden = !body.hidden; open.textContent = body.hidden ? '고치기' : '닫기';
+        if (!body.hidden && !body.firstChild) {
+          drawActForm(body, d, '활동 수정 보내기', function (data, msg, btn) {
+            data.type = 'activity_edit'; data.activityId = a.id; data.oldTitle = a.name;
+            sendRequest(data, msg, btn);
+          });
+        }
+      });
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
   /* ---- sent list ---- */
   function renderRequests() {
     var list = $('req-list'); list.textContent = '';
@@ -787,6 +966,10 @@ textarea.purpose-input { min-height: 64px; }
       if (r.type === 'tag_add') bits.push('사이트 필터 버튼에 추가됩니다');
       if (r.period && r.period.start) bits.push('기간 ' + r.period.start.replace(/-/g, '.') + (r.period.end ? ' - ' + r.period.end.replace(/-/g, '.') : ''));
       if (r.purpose) bits.push('목적: ' + r.purpose);
+      if (r.type === 'activity_add' || r.type === 'activity_edit') {
+        if (r.description) bits.push(r.description);
+        if (r.certificates && r.certificates.length) bits.push('수료증 ' + r.certificates.length + '장');
+      }
       if (r.tags && r.tags.length) bits.push(r.tags.map(function (t) { return '#' + t; }).join(' '));
       if (r.images && r.images.length) {
         var added = r.images.filter(function (i) { return !i.path; }).length;
@@ -811,7 +994,7 @@ textarea.purpose-input { min-height: 64px; }
   }
 
   /* ---- boot ---- */
-  renderAddChips(); renderAddLinks(); renderPresetForm(); drawMeta($('add-meta'), state.add.meta);
+  renderAddChips(); renderAddLinks(); renderPresetForm(); drawMeta($('add-meta'), state.add.meta); renderNewAct();
   (async function () {
     var use = window.claude && window.claude.use;
     if (!use) { notice('이 페이지는 claude.ai에서 열어야 보내기가 됩니다.'); $('edit-empty').textContent = '포폴 목록을 불러올 수 없습니다.'; return; }
@@ -863,6 +1046,19 @@ textarea.purpose-input { min-height: 64px; }
       presets = snap.docs.map(function (d) { var v = d.data() || {}; return Object.assign({ id: d.id }, v); })
         .sort(function (a, b) { return String(a.createdAt || '').localeCompare(String(b.createdAt || '')); });
       renderAddPresets(); renderPresetList(); renderEdit();
+    }, failed);
+
+    db.collection('activities').onSnapshot(function (snap) {
+      loaded(snap);
+      activities = snap.docs.map(function (d) { var v = d.data() || {}; return Object.assign({ id: d.id, period: {} }, v); })
+        .sort(function (a, b) { return String(b.period.start || '').localeCompare(String(a.period.start || '')); });
+      // 사이트에 반영되어 바뀐 활동은 고치던 내용을 새로 맞춘다
+      activities.forEach(function (a) {
+        var key = JSON.stringify(a);
+        if (!actDrafts[a.id] || actDrafts[a.id]._base !== key) { actDrafts[a.id] = freshAct(a); actDrafts[a.id]._base = key; }
+      });
+      if (!activities.length) $('act-empty').textContent = '아직 등록된 활동이 없습니다.';
+      renderActs();
     }, failed);
 
     db.collection('requests').onSnapshot(function (snap) {

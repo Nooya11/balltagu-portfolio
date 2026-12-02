@@ -1,4 +1,4 @@
-import { PortfolioFilter, PurposeOption, TagInfo } from '@/types';
+import { Activity, PortfolioFilter, PurposeOption, TagInfo } from '@/types';
 import tagData from '@/content/tags.json';
 
 export type Lang = 'ko' | 'en' | 'ja';
@@ -7,7 +7,7 @@ export type Lang = 'ko' | 'en' | 'ja';
 export const TEXT = {
   ko: {
     home: '/',
-    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡말랑포근♡',
       tagline: '볼수록 귀여운 캐릭터를 그립니다.',
@@ -35,6 +35,15 @@ export const TEXT = {
       reviews: '이용자 리뷰',
     },
     faq: { title: '자주 묻는 질문' },
+    about: {
+      title: '활동 기록',
+      lead: '크리에이터로 참여한 서포터즈·기자단 활동이에요',
+      ongoing: '활동 중',
+      now: '현재',
+      certificates: '수료증',
+      highlights: '주요 활동',
+      more: '활동 기록 전체 보기',
+    },
     store: {
       lead: '바로 구매할 수 있는 이모티콘과 테마를 모았어요',
       seeAll: '작가 페이지에서 전체 보기',
@@ -76,7 +85,7 @@ export const TEXT = {
   },
   en: {
     home: '/en',
-    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡Soft & Cozy♡',
       tagline: 'Characters that get cuter the longer you look.',
@@ -104,6 +113,15 @@ export const TEXT = {
       reviews: 'User reviews',
     },
     faq: { title: 'Frequently asked questions' },
+    about: {
+      title: 'Activities',
+      lead: 'Supporter and reporter programs I have taken part in as a creator',
+      ongoing: 'Ongoing',
+      now: 'Present',
+      certificates: 'Certificates',
+      highlights: 'Highlights',
+      more: 'See all activities',
+    },
     store: {
       lead: 'Emoticons and themes you can buy right now',
       seeAll: 'See everything on the artist page',
@@ -145,7 +163,7 @@ export const TEXT = {
   },
   ja: {
     home: '/ja',
-    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', portfolio: 'Portfolio', store: 'Store', about: 'About', blog: 'Blog', faq: 'FAQ', contact: 'Contact' },
     hero: {
       soft: '♡ふわもち♡',
       tagline: '見るほどかわいいキャラクターを描きます。',
@@ -173,6 +191,15 @@ export const TEXT = {
       reviews: 'ユーザーレビュー',
     },
     faq: { title: 'よくある質問' },
+    about: {
+      title: '活動記録',
+      lead: 'クリエイターとして参加したサポーターズ・記者団の活動です',
+      ongoing: '活動中',
+      now: '現在',
+      certificates: '修了証',
+      highlights: '主な活動',
+      more: '活動記録をすべて見る',
+    },
     store: {
       lead: 'すぐに購入できるスタンプとテーマをまとめました',
       seeAll: '作家ページですべて見る',
@@ -266,6 +293,7 @@ const LINK_LABELS: Record<string, Record<Exclude<Lang, 'ko'>, string>> = {
   '댓글 전부 그렸습니다...': { en: 'I drew every comment...', ja: 'コメント全部描きました…' },
   '개인전 보러가기': { en: 'Visit the exhibition', ja: '個展を見る' },
   '구글 플레이에서 보기': { en: 'View on Google Play', ja: 'Google Playで見る' },
+  '160만 뷰 영상 보기': { en: 'Watch the 1.6M-view video', ja: '160万回再生の動画を見る' },
 };
 
 export const linkLabel = (label: string, lang: Lang) =>
@@ -311,4 +339,19 @@ export const formatPrice = (won: number, lang: Lang) => {
   if (won === 0) return lang === 'en' ? 'Free' : lang === 'ja' ? '無料' : '무료';
   const n = won.toLocaleString('en-US');
   return lang === 'en' ? `₩${n}` : lang === 'ja' ? `${n}ウォン` : `${n}원`;
+};
+
+// 활동 기록의 언어별 이름·설명·배지
+export const activityText = (a: Activity, lang: Lang) => ({
+  name: (lang === 'en' ? a.nameEn : lang === 'ja' ? a.nameJa : undefined) ?? a.name,
+  description: (lang === 'en' ? a.descriptionEn : lang === 'ja' ? a.descriptionJa : undefined) ?? a.description,
+  badges: (lang === 'en' ? a.badgesEn : lang === 'ja' ? a.badgesJa : undefined) ?? a.badges ?? [],
+});
+
+// 활동 기간: 2023.10 - 현재 / 2025.02 - 2025.12 / 2026.03
+export const activityPeriod = (a: Activity, lang: Lang) => {
+  const dot = (d: string) => d.replace(/-/g, '.');
+  const start = dot(a.period.start);
+  if (a.ongoing) return `${start} - ${TEXT[lang].about.now}`;
+  return a.period.end && a.period.end !== a.period.start ? `${start} - ${dot(a.period.end)}` : start;
 };

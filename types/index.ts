@@ -70,3 +70,21 @@ export type PurposeOption =
   | '기업 광고'
   | 'SNS/개인용'
   | '기타';
+
+// 활동 기록: content/activities.json
+export interface Activity {
+  id: string;
+  name: string;
+  nameEn?: string;
+  nameJa?: string;
+  period: { start: string; end?: string }; // YYYY-MM 또는 YYYY-MM-DD
+  ongoing?: boolean; // 지금도 활동 중
+  description: string;
+  descriptionEn?: string;
+  descriptionJa?: string;
+  badges?: string[]; // 예: 우수작 선정
+  badgesEn?: string[];
+  badgesJa?: string[];
+  certificates?: string[]; // 수료증·인증서 이미지 경로
+  links?: ProjectLink[]; // 활동 영상 등 바로가기
+}

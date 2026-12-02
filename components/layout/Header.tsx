@@ -13,6 +13,7 @@ export default function Header({ lang = 'ko', path = '' }: { lang?: Lang; path?:
     { label: t.nav.home, href: `${t.home}#home` },
     { label: t.nav.portfolio, href: `${t.home}#portfolio` },
     { label: t.nav.store, href: `${langPrefix(lang)}/store` },
+    { label: t.nav.about, href: `${langPrefix(lang)}/about` },
     { label: t.nav.blog, href: `${langPrefix(lang)}/blog` },
     ...(HAS_FAQ ? [{ label: t.nav.faq, href: `${t.home}#faq` }] : []),
     { label: t.nav.contact, href: `${t.home}#contact` },
