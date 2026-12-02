@@ -31,9 +31,9 @@
       "start": "2024-12-20",
       "end": "2025-01-31"
     },
-    "description": "다이소 폴럽 서포터즈로 제품 활용 및 DIY 영상 제작 및 채널 게재. 우수 크리에이터로 선정되어 폴럽 크리에이터 계약을 맺고, 다이소·핫트랙스 등의 폴럽 스티커 기계에서 작품을 판매하게 되었습니다.",
-    "descriptionEn": "As a Daiso Pollup supporter, I made product how-to and DIY videos and posted them on my channel. After being selected as an outstanding creator, I signed a Pollup creator contract, and my artwork is now sold through Pollup sticker machines at Daiso, Hottracks and other stores.",
-    "descriptionJa": "ダイソーPollupのサポーターとして、製品の活用法やDIY動画を制作し、チャンネルに掲載しました。優秀クリエイターに選ばれてPollupクリエイター契約を結び、ダイソーやホットトラックスなどのPollupステッカーマシンで作品を販売できるようになりました。",
+    "description": "폴럽 이글루 서포터즈로 활동하며 제품 활용·DIY 영상을 만들어 채널에 올렸습니다.\n우수 크리에이터로 선정되어 폴럽과 크리에이터 계약을 맺었고, 지금은 다이소·핫트랙스 등의 폴럽 스티커 기계에서 제 작품을 판매하고 있습니다.",
+    "descriptionEn": "As a Pollup Igloo supporter, I made product how-to and DIY videos and posted them on my channel.\nAfter being selected as an outstanding creator, I signed a creator contract with Pollup, and my artwork is now sold through Pollup sticker machines at Daiso, Hottracks and other stores.",
+    "descriptionJa": "Pollup Iglooのサポーターとして、製品の活用法やDIYの動画を制作し、チャンネルに掲載しました。\n優秀クリエイターに選ばれてPollupとクリエイター契約を結び、現在はダイソーやホットトラックスなどのPollupステッカーマシンで作品を販売しています。",
     "badges": [
       "우수 크리에이터 선정",
       "폴럽 크리에이터 계약",
@@ -124,9 +124,9 @@
     "period": {
       "start": "2026-03"
     },
-    "description": "질병 예방 및 관리 정보 숏츠 영상 제작 및 채널 게재",
-    "descriptionEn": "Made Shorts on disease prevention and health management and posted them on my channel.",
-    "descriptionJa": "病気の予防・管理に関するショート動画を制作し、チャンネルに掲載しました。",
+    "description": "대한민국 질병관리청 공식 서포터즈 활동으로 질병 예방 및 관리 정보 숏츠 영상 제작 및 채널 게재",
+    "descriptionEn": "As an official supporter of the Korea Disease Control and Prevention Agency, I made Shorts on disease prevention and management and posted them on my channel.",
+    "descriptionJa": "韓国疾病管理庁の公式サポーターとして、病気の予防・管理に関するショート動画を制作し、チャンネルに掲載しました。",
     "badges": [],
     "certificates": []
   },
@@ -139,9 +139,9 @@
       "start": "2026-06",
       "end": "2026-11"
     },
-    "description": "고용 정보 관련 숏츠 영상 콘텐츠 제작 및 채널 게재",
-    "descriptionEn": "Made Shorts about employment information and posted them on my channel.",
-    "descriptionJa": "雇用情報に関するショート動画を制作し、チャンネルに掲載しました。",
+    "description": "한국고용정보원 공식 서포터즈 활동으로 고용 정보 관련 숏츠 영상 콘텐츠 제작 및 채널 게재",
+    "descriptionEn": "As an official supporter of the Korea Employment Information Service, I made Shorts about employment information and posted them on my channel.",
+    "descriptionJa": "韓国雇用情報院の公式サポーターとして、雇用情報に関するショート動画を制作し、チャンネルに掲載しました。",
     "badges": [],
     "certificates": []
   },

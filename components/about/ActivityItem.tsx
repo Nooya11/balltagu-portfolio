@@ -33,7 +33,7 @@ export default function ActivityItem({
         </div>
       )}
 
-      {!compact && <p className="text-text-secondary mt-3 leading-relaxed break-keep">{description}</p>}
+      {!compact && <p className="text-text-secondary mt-3 leading-relaxed break-keep whitespace-pre-line">{description}</p>}
 
       {activity.links && activity.links.length > 0 && (
         <div className="mt-3">
