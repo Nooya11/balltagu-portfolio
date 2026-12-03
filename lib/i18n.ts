@@ -46,7 +46,7 @@ export const TEXT = {
       more: '활동 기록 전체 보기',
     },
     store: {
-      lead: '바로 구매할 수 있는 이모티콘과 테마를 모았어요',
+      lead: '바로 구매할 수 있는 이모티콘을 모았어요',
       seeAll: '작가 페이지에서 전체 보기',
       count: (n: number) => `${n}개`,
     },
@@ -125,7 +125,7 @@ export const TEXT = {
       more: 'See all activities',
     },
     store: {
-      lead: 'Emoticons and themes you can buy right now',
+      lead: 'Emoticons you can buy right now',
       seeAll: 'See everything on the artist page',
       count: (n: number) => `${n} items`,
     },
@@ -204,7 +204,7 @@ export const TEXT = {
       more: '活動記録をすべて見る',
     },
     store: {
-      lead: 'すぐに購入できるスタンプとテーマをまとめました',
+      lead: 'すぐに購入できるスタンプをまとめました',
       seeAll: '作家ページですべて見る',
       count: (n: number) => `${n}件`,
     },

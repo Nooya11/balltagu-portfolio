@@ -9,10 +9,12 @@ export default function ProjectLinks({
   links,
   lang,
   size = 'md',
+  showPrice = false,
 }: {
   links?: ProjectLink[];
   lang: Lang;
   size?: 'sm' | 'md';
+  showPrice?: boolean; // 가격은 스토어 페이지에서만 보인다
 }) {
   if (!links || links.length === 0) return null;
 
@@ -30,7 +32,7 @@ export default function ProjectLinks({
           }`}
         >
           {linkLabel(link.label, lang)}
-          {link.price != null && (
+          {showPrice && link.price != null && (
             <span className="font-normal opacity-90 tabular-nums">· {formatPrice(link.price, lang)}</span>
           )}
           <ExternalLink size={size === 'sm' ? 14 : 16} aria-hidden="true" />

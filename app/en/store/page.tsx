@@ -3,7 +3,7 @@ import StoreView from '@/components/store/StoreView';
 
 export const metadata: Metadata = {
   title: 'Store - Balltagu is Cute',
-  description: 'Buy Balltagu emoticons and KakaoTalk themes in one place',
+  description: 'Buy Balltagu emoticons in one place',
 };
 
 export default function StorePage() {

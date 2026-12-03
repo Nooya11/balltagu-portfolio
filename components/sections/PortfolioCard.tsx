@@ -15,12 +15,14 @@ interface PortfolioCardProps {
   project: Project;
   lang?: Lang;
   showGuideLink?: boolean; // 네컷만화 신청 안내 링크 표시 여부
+  showPrice?: boolean; // 구매 버튼에 가격 표시 (스토어 페이지)
 }
 
 export default function PortfolioCard({
   project,
   lang = 'ko',
   showGuideLink = true,
+  showPrice = false,
 }: PortfolioCardProps) {
   const t = TEXT[lang].portfolio;
   const router = useRouter();
@@ -118,7 +120,7 @@ export default function PortfolioCard({
           ))}
         </div>
 
-        <ProjectLinks links={project.links} lang={lang} size="sm" />
+        <ProjectLinks links={project.links} lang={lang} size="sm" showPrice={showPrice} />
 
         {/* 네컷만화 작업물은 신청 안내 글로 연결 */}
         {showGuideLink && project.tags.includes('네컷만화') && (

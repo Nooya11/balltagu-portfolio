@@ -34,16 +34,6 @@ export const STORES: StoreInfo[] = [
     hosts: ['line.me'],
     home: 'https://line.me/S/shop/sticker/author/5062500',
   },
-  {
-    key: 'play',
-    name: { ko: '카카오톡 테마', en: 'KakaoTalk themes', ja: 'カカオトークテーマ' },
-    note: {
-      ko: '구글 플레이에서 받는 안드로이드용 테마',
-      en: 'Android themes on Google Play',
-      ja: 'Google Playで入手できるAndroid用テーマ',
-    },
-    hosts: ['play.google.com'],
-  },
 ];
 
 export const storeItems = (store: StoreInfo): Project[] =>
