@@ -11,7 +11,7 @@ export default function Header({ lang = 'ko', path = '' }: { lang?: Lang; path?:
   const t = TEXT[lang];
   const NAV_ITEMS = [
     { label: t.nav.home, href: `${t.home}#home` },
-    { label: t.nav.portfolio, href: `${t.home}#portfolio` },
+    { label: t.nav.portfolio, href: `${langPrefix(lang)}/portfolio` },
     { label: t.nav.store, href: `${langPrefix(lang)}/store` },
     { label: t.nav.about, href: `${langPrefix(lang)}/about` },
     { label: t.nav.blog, href: `${langPrefix(lang)}/blog` },

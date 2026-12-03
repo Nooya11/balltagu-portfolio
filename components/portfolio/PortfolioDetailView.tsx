@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Project } from '@/types';
-import { Lang, TEXT, filterLabel, formatDownloads, formatPeriod, projectPurpose, projectTitle } from '@/lib/i18n';
+import { Lang, TEXT, filterLabel, formatDownloads, formatPeriod, langPrefix, projectPurpose, projectTitle } from '@/lib/i18n';
 import ProjectLinks from '@/components/portfolio/ProjectLinks';
 import { isVideo } from '@/lib/media';
 
@@ -19,7 +19,7 @@ export default function PortfolioDetailView({ project, lang }: { project: Projec
       <main className="pt-24 pb-16 min-h-screen">
         <article className="section-container max-w-3xl">
           <Link
-            href={`${t.home}#portfolio`}
+            href={`${langPrefix(lang)}/portfolio`}
             className="text-sm text-text-secondary hover:text-primary"
           >
             {t.portfolio.back}
