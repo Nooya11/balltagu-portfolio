@@ -15,7 +15,7 @@ export default function Certifications({ lang }: { lang: Lang }) {
         {CERTIFICATIONS.map((c) => {
           const { name, detail, note, date } = certificationText(c, lang);
           return (
-            <li key={c.id} className="card p-5 md:p-6">
+            <li key={c.id} id={c.id} className="card p-5 md:p-6 scroll-mt-24 target:ring-2 target:ring-accent">
               <p className="text-sm text-text-muted tabular-nums">{date}</p>
               <h3 className="text-lg md:text-xl mt-1 break-keep">{name}</h3>
               {detail && <p className="text-text-secondary mt-2 break-keep">{detail}</p>}

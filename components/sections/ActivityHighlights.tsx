@@ -17,7 +17,13 @@ export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
           {HOME_ACTIVITIES.map((activity) => (
-            <ActivityItem key={activity.id} activity={activity} lang={lang} compact />
+            <ActivityItem
+              key={activity.id}
+              activity={activity}
+              lang={lang}
+              compact
+              href={`${langPrefix(lang)}/about#${activity.id}`}
+            />
           ))}
         </div>
         <div className="text-center mt-8">
@@ -33,9 +39,14 @@ export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
               {HOME_CERTIFICATIONS.map((c) => {
                 const { name, note, date } = certificationText(c, lang);
                 return (
-                  <li key={c.id} className="card p-4 md:p-5 flex flex-col">
+                  <li key={c.id} className="card p-4 md:p-5 flex flex-col relative hover:shadow-lg hover:-translate-y-0.5 transition-all">
                     <p className="text-xs md:text-sm text-text-muted tabular-nums">{date}</p>
-                    <p className="font-medium text-text-primary mt-1 break-keep leading-snug">{name}</p>
+                    <Link
+                      href={`${langPrefix(lang)}/about#${c.id}`}
+                      className="font-medium text-text-primary mt-1 break-keep leading-snug hover:text-primary after:absolute after:inset-0 after:rounded-[inherit]"
+                    >
+                      {name}
+                    </Link>
                     {note && (
                       <span className="self-start mt-2 px-2 py-0.5 rounded-full bg-accent-light/50 text-accent-dark text-xs font-medium break-keep">
                         ★ {note}
