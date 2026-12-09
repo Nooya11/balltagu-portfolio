@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/lib/constants';
+import EmailLink from '@/components/layout/EmailLink';
 import { Lang, TEXT } from '@/lib/i18n';
 
 const YoutubeIcon = ({ size = 24 }: { size?: number }) => (
@@ -58,18 +59,24 @@ export default function Hero({ lang = 'ko' }: { lang?: Lang }) {
 
             {/* Social Links */}
             <div className="flex gap-4 pt-2 md:pt-4 justify-center md:justify-start">
-              {SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 md:p-4 bg-white hover:bg-primary hover:text-white text-primary rounded-full transition-all shadow-md hover:shadow-lg"
-                  aria-label={link.name}
-                >
-                  {getIcon(link.icon)}
-                </a>
-              ))}
+              {SOCIAL_LINKS.map((link) =>
+                link.icon === 'mail' ? (
+                  <EmailLink key={link.name} url={link.url} label={link.name} className="p-3 md:p-4 bg-white hover:bg-primary hover:text-white text-primary rounded-full transition-all shadow-md hover:shadow-lg">
+                    {getIcon(link.icon)}
+                  </EmailLink>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 md:p-4 bg-white hover:bg-primary hover:text-white text-primary rounded-full transition-all shadow-md hover:shadow-lg"
+                    aria-label={link.name}
+                  >
+                    {getIcon(link.icon)}
+                  </a>
+                )
+              )}
             </div>
 
             {/* CTA Button */}

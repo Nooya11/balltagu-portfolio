@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/lib/constants';
+import EmailLink from '@/components/layout/EmailLink';
 
 const YoutubeIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -33,18 +34,24 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-6">
           {/* Social Links */}
           <div className="flex gap-4">
-            {SOCIAL_LINKS.map((link) => (
-              <a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-white hover:bg-primary hover:text-white rounded-full transition-all shadow-sm hover:shadow-md"
-                aria-label={link.name}
-              >
-                {getIcon(link.icon)}
-              </a>
-            ))}
+            {SOCIAL_LINKS.map((link) =>
+              link.icon === 'mail' ? (
+                <EmailLink key={link.name} url={link.url} label={link.name} className="p-3 bg-white hover:bg-primary hover:text-white rounded-full transition-all shadow-sm hover:shadow-md">
+                  {getIcon(link.icon)}
+                </EmailLink>
+              ) : (
+                <a
+                  key={link.name}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-white hover:bg-primary hover:text-white rounded-full transition-all shadow-sm hover:shadow-md"
+                  aria-label={link.name}
+                >
+                  {getIcon(link.icon)}
+                </a>
+              )
+            )}
           </div>
 
           {/* Copyright */}
