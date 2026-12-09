@@ -34,5 +34,38 @@
     "detailEn": "National Technical Qualification · Korea Chamber of Commerce and Industry",
     "detailJa": "国家技術資格 ・ 大韓商工会議所",
     "images": []
+  },
+  {
+    "id": "itq-hwp",
+    "date": "2018-08-02",
+    "name": "ITQ 아래한글 B등급",
+    "nameEn": "ITQ Hangul (word processor), Grade B",
+    "nameJa": "ITQ ハングル(ワープロ) B等級",
+    "detail": "국가공인 민간자격 · 한국생산성본부",
+    "detailEn": "Nationally accredited qualification · Korea Productivity Center",
+    "detailJa": "国家公認民間資格 ・ 韓国生産性本部",
+    "images": []
+  },
+  {
+    "id": "itq-ppt",
+    "date": "2018-11-29",
+    "name": "ITQ 한글파워포인트 A등급",
+    "nameEn": "ITQ PowerPoint, Grade A",
+    "nameJa": "ITQ パワーポイント A等級",
+    "detail": "국가공인 민간자격 · 한국생산성본부",
+    "detailEn": "Nationally accredited qualification · Korea Productivity Center",
+    "detailJa": "国家公認民間資格 ・ 韓国生産性本部",
+    "images": []
+  },
+  {
+    "id": "itq-excel",
+    "date": "2019-08-01",
+    "name": "ITQ 한글엑셀 A등급",
+    "nameEn": "ITQ Excel, Grade A",
+    "nameJa": "ITQ エクセル A等級",
+    "detail": "국가공인 민간자격 · 한국생산성본부",
+    "detailEn": "Nationally accredited qualification · Korea Productivity Center",
+    "detailJa": "国家公認民間資格 ・ 韓国生産性本部",
+    "images": []
   }
 ]
