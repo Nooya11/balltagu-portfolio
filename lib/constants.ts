@@ -67,10 +67,10 @@ export const ACTIVITIES = (activityData as Activity[])
   .slice()
   .sort((a, b) => a.period.start.localeCompare(b.period.start));
 
-// 자격증: 취득일이 오래된 것부터 (활동 기록과 같은 방향)
+// 자격증: 최근에 딴 것부터
 export const CERTIFICATIONS = (certificationData as Certification[])
   .slice()
-  .sort((a, b) => a.date.localeCompare(b.date));
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 // 수상 경력: 날짜가 오래된 것부터
 export const AWARDS = (awardData as Award[]).slice().sort((a, b) => a.date.localeCompare(b.date));
