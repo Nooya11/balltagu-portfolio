@@ -12,5 +12,16 @@
     "noteEn": "Recognized as equivalent to JLPT N4",
     "noteJa": "JLPT N4と同等の効力として認定",
     "images": []
+  },
+  {
+    "id": "cam-3",
+    "date": "2020-07-24",
+    "name": "전산회계운용사 3급",
+    "nameEn": "Computerized Accounting Operator, Level 3",
+    "nameJa": "電算会計運用士 3級",
+    "detail": "국가기술자격 · 대한상공회의소",
+    "detailEn": "National Technical Qualification · Korea Chamber of Commerce and Industry",
+    "detailJa": "国家技術資格 ・ 大韓商工会議所",
+    "images": []
   }
 ]
