@@ -174,5 +174,20 @@
     "descriptionJa": "シンガポールのITE College Westの学生と、AIやドローンなどを使ったメイカー協力プロジェクトを行いました(2019年9月・2020年1月の2回)。",
     "badges": [],
     "certificates": []
+  },
+  {
+    "id": "youth-exchange-de-cz",
+    "name": "청소년 국제교류 (독일·체코)",
+    "nameEn": "Youth International Exchange (Germany & Czech Republic)",
+    "nameJa": "青少年国際交流(ドイツ・チェコ)",
+    "period": {
+      "start": "2019-08-05",
+      "end": "2019-08-14"
+    },
+    "description": "청소년 국제교류 프로그램으로 독일·체코 방문, 남북통일을 주제로 현지 청소년과 교류",
+    "descriptionEn": "Visited Germany and the Czech Republic through a youth international exchange program and talked with local young people about Korean reunification.",
+    "descriptionJa": "青少年国際交流プログラムでドイツ・チェコを訪問し、南北統一をテーマに現地の青少年と交流しました。",
+    "badges": [],
+    "certificates": []
   }
 ]
