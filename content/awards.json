@@ -1,0 +1,82 @@
+[
+  {
+    "id": "smartin-2018",
+    "date": "2018-06-23",
+    "name": "T아카데미 스마틴 앱 개발 대회",
+    "nameEn": "T Academy Smartin App Development Contest",
+    "nameJa": "Tアカデミー スマーティン アプリ開発大会",
+    "prize": "본선 진출",
+    "prizeEn": "Finalist",
+    "prizeJa": "本選進出",
+    "work": "버스 하차벨 앱",
+    "workEn": "Bus stop bell app",
+    "workJa": "バス降車ベルアプリ"
+  },
+  {
+    "id": "idea-camp-2018",
+    "date": "2018-07-28",
+    "end": "2018-07-29",
+    "name": "아이디어 발굴 캠프",
+    "nameEn": "Idea Discovery Camp",
+    "nameJa": "アイデア発掘キャンプ",
+    "prize": "창조적인 프로그램상",
+    "prizeEn": "Creative Program Award",
+    "prizeJa": "創造的プログラム賞",
+    "work": "시각장애인을 위한 지팡이",
+    "workEn": "A cane for visually impaired people",
+    "workJa": "視覚障がい者のための杖"
+  },
+  {
+    "id": "gg-content-2018",
+    "date": "2018-11-07",
+    "name": "2018 경기 주니어 콘텐츠학교 경진대회",
+    "nameEn": "2018 Gyeonggi Junior Content School Competition",
+    "nameJa": "2018 京畿ジュニアコンテンツ学校コンテスト",
+    "prize": "최우수상",
+    "prizeEn": "Top Prize",
+    "prizeJa": "最優秀賞",
+    "work": "너의 버스 하차벨",
+    "workEn": "Your Bus Stop Bell",
+    "workJa": "あなたのバス降車ベル"
+  },
+  {
+    "id": "dku-hackathon-2019",
+    "date": "2019-05-31",
+    "end": "2019-06-01",
+    "name": "제9회 단국대학교 소확행 해커톤",
+    "nameEn": "9th Dankook University 'Small but Certain Happiness' Hackathon",
+    "nameJa": "第9回 檀国大学 小確幸ハッカソン",
+    "prize": "장려상",
+    "prizeEn": "Encouragement Award",
+    "prizeJa": "奨励賞",
+    "work": "리워드 앱 '소확냥이'",
+    "workEn": "Reward app 'Sohwak-nyangi'",
+    "workJa": "リワードアプリ「ソファクニャンイ」"
+  },
+  {
+    "id": "gg-content-2019",
+    "date": "2019-11-15",
+    "name": "2019 경기 주니어 콘텐츠학교 경진대회",
+    "nameEn": "2019 Gyeonggi Junior Content School Competition",
+    "nameJa": "2019 京畿ジュニアコンテンツ学校コンテスト",
+    "prize": "최우수상",
+    "prizeEn": "Top Prize",
+    "prizeJa": "最優秀賞",
+    "work": "AI CAR",
+    "workEn": "AI CAR",
+    "workJa": "AI CAR"
+  },
+  {
+    "id": "mock-startup-2019",
+    "date": "2019-12-06",
+    "name": "제4회 고교생 모의창업 경진대회",
+    "nameEn": "4th High School Mock Startup Competition",
+    "nameJa": "第4回 高校生模擬起業コンテスト",
+    "prize": "최우수상",
+    "prizeEn": "Top Prize",
+    "prizeJa": "最優秀賞",
+    "work": "'추억을 팝니다' 종이 방향제 자판기",
+    "workEn": "'Selling Memories' paper air-freshener vending machine",
+    "workJa": "「思い出を売ります」紙の芳香剤自販機"
+  }
+]

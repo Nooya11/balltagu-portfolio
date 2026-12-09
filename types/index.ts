@@ -104,3 +104,19 @@ export interface Certification {
   noteJa?: string;
   images?: string[]; // 자격증·성적표 이미지
 }
+
+// 수상 경력: content/awards.json
+export interface Award {
+  id: string;
+  date: string; // YYYY-MM-DD
+  end?: string;
+  name: string; // 대회 이름
+  nameEn?: string;
+  nameJa?: string;
+  prize: string; // 상 이름
+  prizeEn?: string;
+  prizeJa?: string;
+  work?: string; // 출품작
+  workEn?: string;
+  workJa?: string;
+}

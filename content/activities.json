@@ -159,5 +159,34 @@
     "descriptionJa": "デジドローの製品を受け取り、使用レビュー動画を制作してチャンネルに掲載しました。",
     "badges": [],
     "certificates": []
+  },
+  {
+    "id": "ite-maker",
+    "name": "싱가포르 ITE College West 메이커 협력 프로젝트",
+    "nameEn": "Maker collaboration project with ITE College West, Singapore",
+    "nameJa": "シンガポール ITE College West メイカー協力プロジェクト",
+    "period": {
+      "start": "2019-09-17",
+      "end": "2020-01-17"
+    },
+    "description": "싱가포르 ITE College West 학생들과 AI·드론 등을 활용한 메이커 협력 프로젝트 진행 (2019.09, 2020.01 두 차례)",
+    "descriptionEn": "Worked with students from ITE College West in Singapore on maker projects using AI, drones and more (twice: Sep 2019 and Jan 2020).",
+    "descriptionJa": "シンガポールのITE College Westの学生と、AIやドローンなどを使ったメイカー協力プロジェクトを行いました(2019年9月・2020年1月の2回)。",
+    "badges": [],
+    "certificates": []
+  },
+  {
+    "id": "kakao-emoticon-2020",
+    "name": "카카오톡 이모티콘 제안",
+    "nameEn": "KakaoTalk emoticon proposal",
+    "nameJa": "カカオトーク絵文字の提案",
+    "period": {
+      "start": "2020-03-11"
+    },
+    "description": "직접 그린 캐릭터로 카카오톡 이모티콘 제안",
+    "descriptionEn": "Proposed a KakaoTalk emoticon set featuring a character I drew.",
+    "descriptionJa": "自分で描いたキャラクターでカカオトークの絵文字を提案しました。",
+    "badges": [],
+    "certificates": []
   }
 ]

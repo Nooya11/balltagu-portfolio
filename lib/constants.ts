@@ -1,7 +1,8 @@
-import { Activity, BlogPost, Certification, PortfolioFilter, Project, PurposeOption, SocialLink, TagInfo } from '@/types';
+import { Activity, Award, BlogPost, Certification, PortfolioFilter, Project, PurposeOption, SocialLink, TagInfo } from '@/types';
 import tagData from '@/content/tags.json';
 import activityData from '@/content/activities.json';
 import certificationData from '@/content/certifications.json';
+import awardData from '@/content/awards.json';
 import portfolioData from '@/content/portfolio.json';
 import blogData from '@/content/blog.json';
 
@@ -70,3 +71,6 @@ export const ACTIVITIES = (activityData as Activity[])
 export const CERTIFICATIONS = (certificationData as Certification[])
   .slice()
   .sort((a, b) => a.date.localeCompare(b.date));
+
+// 수상 경력: 날짜가 오래된 것부터
+export const AWARDS = (awardData as Award[]).slice().sort((a, b) => a.date.localeCompare(b.date));

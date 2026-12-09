@@ -1,4 +1,4 @@
-import { Activity, Certification, PortfolioFilter, PurposeOption, TagInfo } from '@/types';
+import { Activity, Award, Certification, PortfolioFilter, PurposeOption, TagInfo } from '@/types';
 import tagData from '@/content/tags.json';
 
 export type Lang = 'ko' | 'en' | 'ja';
@@ -38,13 +38,14 @@ export const TEXT = {
     faq: { title: '자주 묻는 질문' },
     about: {
       title: '활동 기록',
-      lead: '크리에이터로 참여한 서포터즈·기자단 활동이에요',
+      lead: '크리에이터로 참여한 서포터즈·기자단 활동과 주요 활동이에요',
       ongoing: '활동 중',
       now: '현재',
       certificates: '수료증',
       highlights: '주요 활동',
       more: '활동 기록 전체 보기',
       licenses: '자격증',
+      awards: '수상',
     },
     store: {
       lead: '바로 구매할 수 있는 이모티콘을 모았어요',
@@ -118,13 +119,14 @@ export const TEXT = {
     faq: { title: 'Frequently asked questions' },
     about: {
       title: 'Activities',
-      lead: 'Supporter and reporter programs I have taken part in as a creator',
+      lead: 'Supporter and reporter programs I have joined as a creator, and other key activities',
       ongoing: 'Ongoing',
       now: 'Present',
       certificates: 'Certificates',
       highlights: 'Highlights',
       more: 'See all activities',
       licenses: 'Certifications',
+      awards: 'Awards',
     },
     store: {
       lead: 'Emoticons you can buy right now',
@@ -198,13 +200,14 @@ export const TEXT = {
     faq: { title: 'よくある質問' },
     about: {
       title: '活動記録',
-      lead: 'クリエイターとして参加したサポーターズ・記者団の活動です',
+      lead: 'クリエイターとして参加したサポーターズ・記者団の活動と、主な活動です',
       ongoing: '活動中',
       now: '現在',
       certificates: '修了証',
       highlights: '主な活動',
       more: '活動記録をすべて見る',
       licenses: '資格',
+      awards: '受賞',
     },
     store: {
       lead: 'すぐに購入できるスタンプをまとめました',
@@ -371,5 +374,18 @@ export const certificationText = (c: Certification, lang: Lang) => {
     detail: pick(c.detail, c.detailEn, c.detailJa),
     note: pick(c.note, c.noteEn, c.noteJa),
     date: c.date.replace(/-/g, '.'),
+  };
+};
+
+// 수상 경력의 언어별 표기
+export const awardText = (a: Award, lang: Lang) => {
+  const pick = (ko?: string, en?: string, ja?: string) =>
+    (lang === 'en' ? en : lang === 'ja' ? ja : undefined) ?? ko ?? '';
+  const dot = (d: string) => d.replace(/-/g, '.');
+  return {
+    name: pick(a.name, a.nameEn, a.nameJa),
+    prize: pick(a.prize, a.prizeEn, a.prizeJa),
+    work: pick(a.work, a.workEn, a.workJa),
+    date: a.end && a.end !== a.date ? `${dot(a.date)} - ${dot(a.end)}` : dot(a.date),
   };
 };
