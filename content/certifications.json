@@ -11,7 +11,8 @@
     "note": "JLPT N4와 같은 효력으로 인정",
     "noteEn": "Recognized as equivalent to JLPT N4",
     "noteJa": "JLPT N4と同等の効力として認定",
-    "images": []
+    "images": [],
+    "home": true
   },
   {
     "id": "cam-3",
@@ -33,7 +34,8 @@
     "detail": "국가기술자격 · 대한상공회의소",
     "detailEn": "National Technical Qualification · Korea Chamber of Commerce and Industry",
     "detailJa": "国家技術資格 ・ 大韓商工会議所",
-    "images": []
+    "images": [],
+    "home": true
   },
   {
     "id": "itq-hwp",
@@ -55,7 +57,8 @@
     "detail": "국가공인 민간자격 · 한국생산성본부",
     "detailEn": "Nationally accredited qualification · Korea Productivity Center",
     "detailJa": "国家公認民間資格 ・ 韓国生産性本部",
-    "images": []
+    "images": [],
+    "home": true
   },
   {
     "id": "itq-excel",
@@ -66,7 +69,8 @@
     "detail": "국가공인 민간자격 · 한국생산성본부",
     "detailEn": "Nationally accredited qualification · Korea Productivity Center",
     "detailJa": "国家公認民間資格 ・ 韓国生産性本部",
-    "images": []
+    "images": [],
+    "home": true
   },
   {
     "id": "taekwondo-4",

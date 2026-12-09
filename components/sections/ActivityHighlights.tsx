@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import ActivityItem from '@/components/about/ActivityItem';
-import { ACTIVITIES } from '@/lib/constants';
-import { Lang, TEXT, langPrefix } from '@/lib/i18n';
+import { HOME_ACTIVITIES, HOME_CERTIFICATIONS } from '@/lib/constants';
+import { Lang, TEXT, certificationText, langPrefix } from '@/lib/i18n';
 
-// 홈 화면의 주요 활동 (About 페이지와 같은 순서로 앞의 4개)
+// 홈 화면의 주요 활동 4개 + 자격증 몇 개
 export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
-  if (ACTIVITIES.length === 0) return null;
+  if (HOME_ACTIVITIES.length === 0 && HOME_CERTIFICATIONS.length === 0) return null;
   const t = TEXT[lang].about;
 
   return (
@@ -16,7 +16,7 @@ export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
           <p className="text-text-secondary text-lg break-keep">{t.lead}</p>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
-          {ACTIVITIES.slice(0, 4).map((activity) => (
+          {HOME_ACTIVITIES.map((activity) => (
             <ActivityItem key={activity.id} activity={activity} lang={lang} compact />
           ))}
         </div>
@@ -25,6 +25,33 @@ export default function ActivityHighlights({ lang = 'ko' }: { lang?: Lang }) {
             {t.more}
           </Link>
         </div>
+
+        {HOME_CERTIFICATIONS.length > 0 && (
+          <div className="mt-14">
+            <h3 className="text-2xl md:text-3xl mb-6 text-center">{t.licenses}</h3>
+            <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+              {HOME_CERTIFICATIONS.map((c) => {
+                const { name, note, date } = certificationText(c, lang);
+                return (
+                  <li key={c.id} className="card p-4 md:p-5 flex flex-col">
+                    <p className="text-xs md:text-sm text-text-muted tabular-nums">{date}</p>
+                    <p className="font-medium text-text-primary mt-1 break-keep leading-snug">{name}</p>
+                    {note && (
+                      <span className="self-start mt-2 px-2 py-0.5 rounded-full bg-accent-light/50 text-accent-dark text-xs font-medium break-keep">
+                        ★ {note}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="text-center mt-8">
+              <Link href={`${langPrefix(lang)}/about#licenses-title`} className="btn-secondary">
+                {t.licensesMore}
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

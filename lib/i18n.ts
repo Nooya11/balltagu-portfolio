@@ -45,6 +45,7 @@ export const TEXT = {
       highlights: '주요 활동',
       more: '활동 기록 전체 보기',
       licenses: '자격증',
+      licensesMore: '자격증 전체 보기',
       awards: '수상',
     },
     store: {
@@ -126,6 +127,7 @@ export const TEXT = {
       highlights: 'Highlights',
       more: 'See all activities',
       licenses: 'Certifications',
+      licensesMore: 'See all certifications',
       awards: 'Awards',
     },
     store: {
@@ -207,6 +209,7 @@ export const TEXT = {
       highlights: '主な活動',
       more: '活動記録をすべて見る',
       licenses: '資格',
+      licensesMore: '資格をすべて見る',
       awards: '受賞',
     },
     store: {

@@ -103,6 +103,7 @@ export interface Certification {
   noteEn?: string;
   noteJa?: string;
   images?: string[]; // 자격증·성적표 이미지
+  home?: boolean; // 홈 화면에도 보여줄지
 }
 
 // 수상 경력: content/awards.json

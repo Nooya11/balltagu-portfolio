@@ -74,3 +74,12 @@ export const CERTIFICATIONS = (certificationData as Certification[])
 
 // 수상 경력: 날짜가 오래된 것부터
 export const AWARDS = (awardData as Award[]).slice().sort((a, b) => a.date.localeCompare(b.date));
+
+// 홈에 보여줄 자격증: home 표시한 것 (없으면 최신 4개)
+export const HOME_CERTIFICATIONS = (() => {
+  const picked = CERTIFICATIONS.filter((c) => c.home);
+  return (picked.length > 0 ? picked : CERTIFICATIONS).slice(0, 4);
+})();
+
+// 홈의 주요 활동: 크리에이터 활동(2020년 이후)만, About과 같은 순서로 앞의 4개
+export const HOME_ACTIVITIES = ACTIVITIES.filter((a) => a.period.start >= '2020').slice(0, 4);
