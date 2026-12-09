@@ -1,6 +1,7 @@
-import { Activity, BlogPost, PortfolioFilter, Project, PurposeOption, SocialLink, TagInfo } from '@/types';
+import { Activity, BlogPost, Certification, PortfolioFilter, Project, PurposeOption, SocialLink, TagInfo } from '@/types';
 import tagData from '@/content/tags.json';
 import activityData from '@/content/activities.json';
+import certificationData from '@/content/certifications.json';
 import portfolioData from '@/content/portfolio.json';
 import blogData from '@/content/blog.json';
 
@@ -64,3 +65,8 @@ export const COMIC_GUIDE_SLUG = 'four-panel-comic-guide';
 export const ACTIVITIES = (activityData as Activity[])
   .slice()
   .sort((a, b) => a.period.start.localeCompare(b.period.start));
+
+// 자격증: 취득일이 오래된 것부터 (활동 기록과 같은 방향)
+export const CERTIFICATIONS = (certificationData as Certification[])
+  .slice()
+  .sort((a, b) => a.date.localeCompare(b.date));

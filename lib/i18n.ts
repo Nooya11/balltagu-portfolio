@@ -1,4 +1,4 @@
-import { Activity, PortfolioFilter, PurposeOption, TagInfo } from '@/types';
+import { Activity, Certification, PortfolioFilter, PurposeOption, TagInfo } from '@/types';
 import tagData from '@/content/tags.json';
 
 export type Lang = 'ko' | 'en' | 'ja';
@@ -44,6 +44,7 @@ export const TEXT = {
       certificates: '수료증',
       highlights: '주요 활동',
       more: '활동 기록 전체 보기',
+      licenses: '자격증',
     },
     store: {
       lead: '바로 구매할 수 있는 이모티콘을 모았어요',
@@ -123,6 +124,7 @@ export const TEXT = {
       certificates: 'Certificates',
       highlights: 'Highlights',
       more: 'See all activities',
+      licenses: 'Certifications',
     },
     store: {
       lead: 'Emoticons you can buy right now',
@@ -202,6 +204,7 @@ export const TEXT = {
       certificates: '修了証',
       highlights: '主な活動',
       more: '活動記録をすべて見る',
+      licenses: '資格',
     },
     store: {
       lead: 'すぐに購入できるスタンプをまとめました',
@@ -357,4 +360,16 @@ export const activityPeriod = (a: Activity, lang: Lang) => {
   const start = dot(a.period.start);
   if (a.ongoing) return `${start} - ${TEXT[lang].about.now}`;
   return a.period.end && a.period.end !== a.period.start ? `${start} - ${dot(a.period.end)}` : start;
+};
+
+// 자격증의 언어별 표기
+export const certificationText = (c: Certification, lang: Lang) => {
+  const pick = (ko?: string, en?: string, ja?: string) =>
+    (lang === 'en' ? en : lang === 'ja' ? ja : undefined) ?? ko ?? '';
+  return {
+    name: pick(c.name, c.nameEn, c.nameJa),
+    detail: pick(c.detail, c.detailEn, c.detailJa),
+    note: pick(c.note, c.noteEn, c.noteJa),
+    date: c.date.replace(/-/g, '.'),
+  };
 };

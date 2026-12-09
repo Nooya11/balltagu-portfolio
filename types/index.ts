@@ -88,3 +88,19 @@ export interface Activity {
   certificates?: string[]; // 수료증·인증서 이미지 경로
   links?: ProjectLink[]; // 활동 영상 등 바로가기
 }
+
+// 자격증: content/certifications.json
+export interface Certification {
+  id: string;
+  date: string; // 취득(응시)일 YYYY-MM-DD 또는 YYYY-MM
+  name: string;
+  nameEn?: string;
+  nameJa?: string;
+  detail?: string; // 점수·등급 등
+  detailEn?: string;
+  detailJa?: string;
+  note?: string; // 짧은 덧붙임 (예: JLPT N4와 같은 효력)
+  noteEn?: string;
+  noteJa?: string;
+  images?: string[]; // 자격증·성적표 이미지
+}

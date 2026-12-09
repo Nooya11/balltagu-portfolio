@@ -1,10 +1,11 @@
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ActivityItem from '@/components/about/ActivityItem';
+import Certifications from '@/components/about/Certifications';
 import { ACTIVITIES } from '@/lib/constants';
 import { Lang, TEXT } from '@/lib/i18n';
 
-// About 화면 (/about, /en/about, /ja/about 공용): 활동 기록 타임라인
+// About 화면 (/about, /en/about, /ja/about 공용): 활동 기록 타임라인 + 자격증
 export default function AboutView({ lang }: { lang: Lang }) {
   const t = TEXT[lang].about;
 
@@ -31,6 +32,8 @@ export default function AboutView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
+
+          <Certifications lang={lang} />
         </div>
       </main>
       <Footer />
