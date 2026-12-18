@@ -202,7 +202,13 @@
     },
     "purpose": "Live 2D 버추얼 캐릭터 디자인, 리깅 및 움직이는 이모티콘 제작하였습니다.",
     "purposeEn": "Designed and rigged a Live2D VTuber character and created animated emoticons.",
-    "purposeJa": "Live2D VTuberキャラクターのデザイン、リギング、動くスタンプを制作しました。"
+    "purposeJa": "Live2D VTuberキャラクターのデザイン、リギング、動くスタンプを制作しました。",
+    "links": [
+      {
+        "label": "OGQ 마켓에서 구매하기",
+        "url": "https://api.market.ogq.me/da/iv/5b797b9a09f00"
+      }
+    ]
   },
   {
     "id": "comic-1",
