@@ -224,9 +224,9 @@
   },
   {
     "id": "comic-2",
-    "title": "버추얼 데뷔 네컷만화 #1",
-    "titleEn": "VTuber debut four-panel comic #1",
-    "titleJa": "VTuberデビュー4コマ漫画 #1",
+    "title": "이치카와 나인님 데뷔 네컷만화",
+    "titleEn": "VTuber debut four-panel comic for 이치카와 나인",
+    "titleJa": "이치카와 나인さんのVTuberデビュー4コマ漫画",
     "tags": [
       "네컷만화",
       "버추얼"
@@ -243,9 +243,9 @@
   },
   {
     "id": "comic-3",
-    "title": "버추얼 데뷔 네컷만화 #2",
-    "titleEn": "VTuber debut four-panel comic #2",
-    "titleJa": "VTuberデビュー4コマ漫画 #2",
+    "title": "묘몽님 데뷔 네컷만화",
+    "titleEn": "VTuber debut four-panel comic for 묘몽",
+    "titleJa": "묘몽さんのVTuberデビュー4コマ漫画",
     "tags": [
       "네컷만화",
       "버추얼"
@@ -262,9 +262,9 @@
   },
   {
     "id": "virtual-1",
-    "title": "버추얼 데뷔 네컷만화 #3",
-    "titleEn": "VTuber debut four-panel comic #3",
-    "titleJa": "VTuberデビュー4コマ漫画 #3",
+    "title": "이쿠롬님 데뷔 네컷만화",
+    "titleEn": "VTuber debut four-panel comic for 이쿠롬",
+    "titleJa": "이쿠롬さんのVTuberデビュー4コマ漫画",
     "tags": [
       "네컷만화",
       "버추얼"
@@ -284,9 +284,9 @@
   },
   {
     "id": "animal-1",
-    "title": "앵무새 동물형 네컷만화 작업물",
-    "titleEn": "Parrot-character four-panel comic",
-    "titleJa": "オウムキャラクターの4コマ漫画",
+    "title": "앵퐁님 앵무새 네컷만화",
+    "titleEn": "Parrot four-panel comic for 앵퐁",
+    "titleJa": "앵퐁さんのオウム4コマ漫画",
     "tags": [
       "네컷만화"
     ],
