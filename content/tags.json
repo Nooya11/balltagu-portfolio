@@ -33,5 +33,10 @@
     "name": "카톡테마",
     "en": "KakaoTalk themes",
     "ja": "カカオトークテーマ"
+  },
+  {
+    "name": "상업용",
+    "en": "Commercial",
+    "ja": "商用"
   }
 ]

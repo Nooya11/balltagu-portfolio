@@ -1,5 +1,48 @@
 [
   {
+    "id": "comic-3040",
+    "title": "3040 여성 공감 흑백 네컷만화",
+    "titleEn": "Black-and-white relatable four-panel comic for women in their 30s and 40s",
+    "titleJa": "30〜40代女性の共感モノクロ4コマ漫画",
+    "tags": [
+      "네컷만화"
+    ],
+    "images": [
+      "/portfolio/네컷만화/3040-공감/1.png"
+    ],
+    "period": {
+      "start": "2024-12-23",
+      "end": "2024-12-25"
+    },
+    "purpose": "30~40대 여성을 대상으로 일상 속 고민과 소소한 즐거움을 담아 공감을 이끌어내는 인스타그램 게시용 흑백 네컷만화를 제작하였습니다.",
+    "purposeEn": "Made a black-and-white four-panel comic for Instagram aimed at women in their 30s and 40s, capturing everyday worries and small joys to draw empathy.",
+    "purposeJa": "30〜40代の女性に向けて、日常の悩みや小さな楽しみを描き、共感を呼ぶInstagram投稿用のモノクロ4コマ漫画を制作しました。"
+  },
+  {
+    "id": "comic-dreamart",
+    "title": "드림아트 상업용 네컷만화",
+    "titleEn": "Commercial four-panel comic for Dream Art",
+    "titleJa": "ドリームアート 商用4コマ漫画",
+    "tags": [
+      "네컷만화",
+      "상업용"
+    ],
+    "images": [
+      "/portfolio/네컷만화/드림아트/1.png",
+      "/portfolio/네컷만화/드림아트/2.png",
+      "/portfolio/네컷만화/드림아트/3.png",
+      "/portfolio/네컷만화/드림아트/4.png",
+      "/portfolio/네컷만화/드림아트/5.png"
+    ],
+    "period": {
+      "start": "2025-11-05",
+      "end": "2025-11-27"
+    },
+    "purpose": "드림아트에서 지정한 캐릭터로 SNS, 상품 상세페이지, 라이브 방송에 활용할 홍보용 네컷만화를 제작하였습니다.",
+    "purposeEn": "Made a promotional four-panel comic with a character chosen by Dream Art, for use on social media, product detail pages and live broadcasts.",
+    "purposeJa": "ドリームアートが指定したキャラクターで、SNS・商品詳細ページ・ライブ配信で使うプロモーション用の4コマ漫画を制作しました。"
+  },
+  {
     "id": "theme-play-balltagu",
     "title": "볼따구 카카오톡 테마",
     "titleEn": "Balltagu KakaoTalk theme",
